@@ -1,0 +1,61 @@
+openapi: 3.0.3
+info:
+  title: TA-Mind API
+  version: 0.1.0
+  description: Multimodal lab report grader (pre-submission).
+servers:
+  - url: http://localhost:8000
+paths:
+  /health:
+    get:
+      summary: Health check
+      responses:
+        "200": { description: OK }
+  /api/v1/auth/register:
+    post:
+      summary: Register student
+      responses: { "200": { description: Created } }
+  /api/v1/auth/login:
+    post:
+      summary: Login
+      responses: { "200": { description: Token } }
+  /api/v1/auth/me:
+    get:
+      summary: Current user
+      responses: { "200": { description: User } }
+  /api/v1/courses:
+    get: { summary: List courses, responses: { "200": { description: OK } } }
+    post: { summary: Create course, responses: { "200": { description: Created } } }
+  /api/v1/tas:
+    get: { summary: List TAs, responses: { "200": { description: OK } } }
+    post: { summary: Create TA, responses: { "200": { description: Created } } }
+  /api/v1/tas/{id}/personas:
+    get: { summary: List persona versions, responses: { "200": { description: OK } } }
+    post: { summary: Create persona version, responses: { "200": { description: Created } } }
+  /api/v1/submissions:
+    post:
+      summary: Upload submission (multipart)
+      responses: { "200": { description: Created } }
+  /api/v1/submissions/{id}:
+    get:
+      summary: Get submission
+      responses: { "200": { description: OK } }
+  /api/v1/evaluations:
+    post:
+      summary: Create evaluation
+      responses: { "200": { description: Created } }
+    get:
+      summary: List evaluations
+      responses: { "200": { description: OK } }
+  /api/v1/evaluations/{id}:
+    get:
+      summary: Get evaluation result
+      responses: { "200": { description: OK } }
+  /api/v1/evaluations/{id}/resubmit:
+    post:
+      summary: Resubmit new version
+      responses: { "200": { description: OK } }
+  /api/v1/analytics/overview:
+    get:
+      summary: Analytics overview
+      responses: { "200": { description: OK } }

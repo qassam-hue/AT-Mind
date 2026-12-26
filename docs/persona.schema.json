@@ -1,0 +1,16 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "TAPersona",
+  "type": "object",
+  "required": ["ta_id", "name", "course"],
+  "properties": {
+    "ta_id": { "type": "string" },
+    "name": { "type": "string" },
+    "course": { "type": "string" },
+    "strictness": { "type": "number", "minimum": 0, "maximum": 1, "default": 0.7 },
+    "weights": { "type": "object", "additionalProperties": { "type": "number" } },
+    "required_elements": { "type": "array", "items": { "type": "string" } },
+    "red_flags": { "type": "array", "items": { "type": "string" } },
+    "preferences": { "type": "object", "additionalProperties": { "type": "string" } }
+  }
+}

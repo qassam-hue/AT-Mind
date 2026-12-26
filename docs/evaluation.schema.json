@@ -1,0 +1,36 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "EvaluationResult",
+  "type": "object",
+  "required": ["schema_version", "predicted_score", "max_score", "confidence", "summary_ar", "breakdown", "strengths_ar", "resubmission_checklist_ar", "limitations_ar"],
+  "properties": {
+    "schema_version": { "type": "string", "const": "1.0" },
+    "predicted_score": { "type": "number", "minimum": 0 },
+    "max_score": { "type": "number", "minimum": 0 },
+    "confidence": { "enum": ["low", "medium", "high"] },
+    "summary_ar": { "type": "string" },
+    "breakdown": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["item_id", "title", "page_refs", "max", "awarded", "status", "severity", "evidence", "why_lost_ar", "ta_rule", "fix_steps_ar"],
+        "properties": {
+          "item_id": { "type": "string" },
+          "title": { "type": "string" },
+          "page_refs": { "type": "array", "items": { "type": "integer" } },
+          "max": { "type": "number" },
+          "awarded": { "type": "number" },
+          "status": { "enum": ["complete", "partial", "missing", "unverified"] },
+          "severity": { "enum": ["minor", "major", "critical"] },
+          "evidence": { "type": "string" },
+          "why_lost_ar": { "type": "string" },
+          "ta_rule": { "type": "string" },
+          "fix_steps_ar": { "type": "array", "items": { "type": "string" } }
+        }
+      }
+    },
+    "strengths_ar": { "type": "array", "items": { "type": "string" } },
+    "resubmission_checklist_ar": { "type": "array", "items": { "type": "string" } },
+    "limitations_ar": { "type": "array", "items": { "type": "string" } }
+  }
+}

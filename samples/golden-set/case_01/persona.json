@@ -1,0 +1,28 @@
+{
+  "ta_id": "khaled_ltspice",
+  "name": "م. خالد",
+  "course": "معمل دوائر كهربائية",
+  "strictness": 0.8,
+  "weights": {
+    "screenshots_quality": 0.30,
+    "results_discussion": 0.30,
+    "theoretical_accuracy": 0.20,
+    "formatting": 0.20
+  },
+  "required_elements": [
+    "وجود الأرضي GND في كل دائرة",
+    "خلفية بيضاء لمخططات LTspice",
+    "إظهار Cursor وقيم Peak-to-Peak",
+    "مقارنة القيمة النظرية بالمقاسة",
+    "حساب نسبة الخطأ المئوية"
+  ],
+  "red_flags": [
+    "لقطة شاشة بدون محاور أو وحدات",
+    "نتيجة بدون تفسير هندسي",
+    "نسخ فقرة نظرية بلا ربط بالسؤال"
+  ],
+  "preferences": {
+    "discussion_style": "نقاط قصيرة",
+    "language": "عربي مع المصطلحات الإنجليزية"
+  }
+}
