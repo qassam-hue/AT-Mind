@@ -16,7 +16,7 @@ class GeminiProvider(AIProvider):
         if not settings.gemini_api_key:
             raise RuntimeError("GEMINI_API_KEY فارغ — عبّئه في .env أو استخدم --provider mock")
         self.client = genai.Client(api_key=settings.gemini_api_key)
-        self.model_name = model or settings.ai_model_primary or "gemini-2.5-flash"
+        self.model_name = model or settings.ai_model_primary or "gemini-3.5-flash-lite"
 
     async def generate(self, prompt: str, image_paths: list[str], output_schema: dict[str, Any] | None = None):
         from google.genai import types

@@ -1,0 +1,91 @@
+{
+  "result": {
+    "schema_version": "1.0",
+    "predicted_score": 3.0,
+    "max_score": 10.0,
+    "confidence": "high",
+    "summary_ar": "تقرير الطالب غير متكامل ويعاني من نقص في عناصر رسم الدائرة (وجود الأرضي)، عدم استيفاء شروط لقطة الشاشة (خلفية بيضاء وقيم Cursor)، وعدم حساب نسبة الخطأ المئوية في النتائج.",
+    "breakdown": [
+      {
+        "item_id": "circuit_diagram",
+        "title": "رسم الدائرة وتوصيل المقاومات والمصدر ورمز الأرضي",
+        "page_refs": [
+          1
+        ],
+        "max": 3.0,
+        "awarded": 0.0,
+        "status": "missing",
+        "severity": "critical",
+        "evidence": "المخطط مرسوم لكن رمز الأرضي GND غير موجود",
+        "why_lost_ar": "لعدم وجود رمز الأرضي GND في الدائرة كما هو موضح في متطلبات دليل المعيد.",
+        "ta_rule": "وجود الأرضي GND في كل دائرة",
+        "fix_steps_ar": [
+          "إضافة رمز الأرضي GND في الدائرة الكهربائية على LTspice"
+        ]
+      },
+      {
+        "item_id": "screenshots_quality",
+        "title": "جودة لقطة الشاشة وخلفية بيضاء وCursor",
+        "page_refs": [
+          1
+        ],
+        "max": 3.0,
+        "awarded": 0.0,
+        "status": "missing",
+        "severity": "major",
+        "evidence": "خلفية الشاشة داكنة ولم يتم إظهار قيم Cursor و Peak-to-Peak",
+        "why_lost_ar": "لأن خلفية الشاشة داكنة وليست بيضاء، ولم يتم إظهار المؤشرات أو القيم المطلوبة.",
+        "ta_rule": "خلفية بيضاء لمخططات LTspice وإظهار Cursor وقيم Peak-to-Peak",
+        "fix_steps_ar": [
+          "تغيير خلفية مخطط LTspice إلى اللون الأبيض",
+          "إظهار قيم Cursor و Peak-to-Peak على المخطط"
+        ]
+      },
+      {
+        "item_id": "results_discussion",
+        "title": "النتائج والمناقشة وحساب نسبة الخطأ",
+        "page_refs": [
+          2
+        ],
+        "max": 4.0,
+        "awarded": 3.0,
+        "status": "partial",
+        "severity": "minor",
+        "evidence": "القيمة النظرية والمقاسة موجودة، ولكن لم يتم حساب نسبة الخطأ المئوية",
+        "why_lost_ar": "لعدم حساب نسبة الخطأ المئوية بين القيمة النظرية والمقاسة.",
+        "ta_rule": "حساب نسبة الخطأ المئوية ومقارنة القيمة النظرية بالمقاسة",
+        "fix_steps_ar": [
+          "حساب نسبة الخطأ المئوية وإضافتها إلى قسم النتائج"
+        ]
+      }
+    ],
+    "strengths_ar": [
+      "حساب القيمة النظرية بشكل صحيح",
+      "كتابة القيمة المقاسة بوضوح"
+    ],
+    "resubmission_checklist_ar": [
+      "إضافة رمز GND في الدائرة",
+      "تعديل خلفية لقطة الشاشة لتكون بيضاء وإظهار الـ Cursor",
+      "حساب نسبة الخطأ المئوية وإضافتها للتقرير"
+    ],
+    "limitations_ar": [
+      "التقييم استند فقط إلى الصفحات المقدمة في التقرير"
+    ]
+  },
+  "guardrail_problems": [],
+  "usage": {
+    "model": "gemini-3.5-flash-lite",
+    "latency_ms": 4387,
+    "prompt_tokens": 4303,
+    "output_tokens": 876
+  },
+  "metadata": {
+    "page_count": 2,
+    "scanned": false,
+    "scanned_pages": 0,
+    "total_text_chars": 549,
+    "file_hash": "f304b0981d583fe0e8cea2f603a0d48fc4de9c193f29b20d50fe2a2fe44157d3",
+    "manual_pages": 2,
+    "manual_scanned": false
+  }
+}
