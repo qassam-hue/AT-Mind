@@ -2,4 +2,19 @@
 @tailwind components;
 @tailwind utilities;
 
-body { font-family: "Segoe UI", "Tahoma", "Arial", sans-serif; }
+body {
+  font-family: "Segoe UI", "Tahoma", "Arial", sans-serif;
+}
+
+@media print {
+  nav,
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: #ffffff !important;
+  }
+  .print-break-avoid {
+    break-inside: avoid;
+  }
+}
