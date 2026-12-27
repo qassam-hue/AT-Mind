@@ -1,0 +1,32 @@
+# Render Blueprint — TA-Mind relay (FastAPI)
+#
+# Deploy: Render Dashboard → New → Blueprint → connect github.com/qassam-hue/TA-Mind
+# → when prompted, paste the secret value for GEMINI_API_KEY (never commit it).
+# The relay holds the owner's Gemini key server-side and enforces daily limits.
+services:
+  - type: web
+    name: ta-mind-relay
+    runtime: docker
+    region: frankfurt
+    plan: free
+    dockerfilePath: ./relay/Dockerfile
+    dockerContext: ./relay
+    healthCheckPath: /health
+    autoDeployTrigger: commit
+    envVars:
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: GEMINI_MODEL
+        value: gemini-3.5-flash-lite
+      - key: DEVICE_DAILY_LIMIT
+        value: "3"
+      - key: IP_DAILY_LIMIT
+        value: "5"
+      - key: GLOBAL_DAILY_LIMIT
+        value: "30"
+      - key: TZ_OFFSET_HOURS
+        value: "3"
+      - key: MAX_IMAGES
+        value: "12"
+      - key: MAX_BODY_MB
+        value: "45"

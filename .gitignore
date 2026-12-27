@@ -26,7 +26,11 @@ uploads/
 *.pdf
 !samples/**/*.pdf
 data/
+relay/data/
 *.sqlite
+*.sqlite3
+*.sqlite3-wal
+*.sqlite3-shm
 
 # OS
 .DS_Store
