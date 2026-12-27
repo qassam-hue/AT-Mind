@@ -41,6 +41,10 @@ jobs:
         run: |
           cd backend
           pytest -q
+      - name: Relay tests
+        run: |
+          cd backend
+          pytest -q ../relay/tests
 
   frontend:
     runs-on: ubuntu-latest
