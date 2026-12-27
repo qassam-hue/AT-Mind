@@ -94,7 +94,7 @@ export default function DashboardPage() {
                       {res.predicted_score} <span className="text-sm font-semibold text-slate-400">/ {res.max_score}</span>
                     </div>
                     <Link
-                      href={`/evaluation/${ev.id}`}
+                      href={`/evaluation?id=${ev.id}`}
                       className="rounded-lg border border-teal px-3 py-1.5 text-sm font-semibold text-teal hover:bg-teal hover:text-white"
                     >
                       عرض

@@ -1,10 +1,39 @@
 import type { SavedEvaluation } from "./types";
 
 const KEY = "ta-mind:evaluations:v1";
+const DEVICE_KEY = "ta-mind:device-id:v1";
 const MAX_ITEMS = 20;
+
+let memoryDeviceId = "";
 
 function hasWindow(): boolean {
   return typeof window !== "undefined";
+}
+
+function randomToken(): string {
+  if (typeof crypto !== "undefined" && typeof crypto.randomUUID === "function") {
+    return crypto.randomUUID();
+  }
+  return `${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 10)}-${Math.random().toString(36).slice(2, 10)}`;
+}
+
+/**
+ * Stable anonymous device id (for the relay's daily per-device limit).
+ * Lives in localStorage only — no personal data. Falls back to memory if storage is blocked.
+ */
+export function getDeviceId(): string {
+  if (!hasWindow()) return "";
+  try {
+    let id = window.localStorage.getItem(DEVICE_KEY);
+    if (!id) {
+      id = `dev-${randomToken()}`;
+      window.localStorage.setItem(DEVICE_KEY, id);
+    }
+    return id;
+  } catch {
+    if (!memoryDeviceId) memoryDeviceId = `dev-${randomToken()}`;
+    return memoryDeviceId;
+  }
 }
 
 export function listEvaluations(): SavedEvaluation[] {

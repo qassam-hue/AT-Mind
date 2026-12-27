@@ -1,9 +1,10 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { FileField } from "@/components/file-field";
-import { gradeReport } from "@/lib/api";
+import { getSettings, gradeReport } from "@/lib/api";
 import {
   DEMO_PERSONA,
   personaToFile,
@@ -11,7 +12,7 @@ import {
   type PersonaShape,
 } from "@/lib/persona";
 import { newEvaluationId, saveEvaluation } from "@/lib/storage";
-import type { SavedEvaluation } from "@/lib/types";
+import type { AppSettings, SavedEvaluation } from "@/lib/types";
 
 const STEPS = [
   { n: 1, title: "السياق", sub: "المساق وشخصية المعيد" },
@@ -53,6 +54,38 @@ export default function NewEvaluationPage() {
     if (step1Valid) return 2;
     return 1;
   }, [step1Valid, step2Valid]);
+
+  // إعدادات الخدمة: هل يوجد محرك تقييم حقيقي مفعّل؟
+  const [settingsInfo, setSettingsInfo] = useState<AppSettings | null>(null);
+  const [settingsLoaded, setSettingsLoaded] = useState(false);
+
+  useEffect(() => {
+    let alive = true;
+    getSettings()
+      .then((s) => {
+        if (!alive) return;
+        setSettingsInfo(s);
+        setSettingsLoaded(true);
+        if (s.real_provider === "") setProvider("mock");
+      })
+      .catch(() => {
+        if (alive) setSettingsLoaded(true);
+      });
+    return () => {
+      alive = false;
+    };
+  }, []);
+
+  const realProvider = settingsInfo?.real_provider ?? "";
+  const realDisabled = settingsLoaded && realProvider === "";
+  const realLabel =
+    realProvider === "gemini" ? "تقييم حقيقي — Gemini بمفتاحك الشخصي" : "تقييم حقيقي — خدمة TA-Mind";
+  const realHint =
+    realProvider === "gemini"
+      ? "تقييم بالذكاء الاصطناعي باستخدام مفتاح Gemini المحفوظ في إعداداتك."
+      : realProvider === "relay"
+        ? "تقييم بالذكاء الاصطناعي عبر خدمة TA-Mind (حد يومي للاستخدام)."
+        : "غير متاح حالياً — لم تُضبط خدمة تقييم حقيقية.";
 
   function autofillFromPersona(p: PersonaShape) {
     setCourse((c) => c.trim() || p.course || "");
@@ -135,7 +168,7 @@ export default function NewEvaluationPage() {
         response,
       };
       saveEvaluation(record);
-      router.push(`/evaluation/${record.id}`);
+      router.push(`/evaluation?id=${record.id}`);
     } catch (e) {
       setSubmitError(e instanceof Error ? e.message : "حدث خطأ غير متوقع أثناء التقييم.");
       setSubmitting(false);
@@ -341,22 +374,25 @@ export default function NewEvaluationPage() {
               <legend className="mb-2 text-sm font-semibold text-navy">محرّك التقييم</legend>
               <div className="grid gap-2 sm:grid-cols-2">
                 <label
-                  className={`flex cursor-pointer items-start gap-2.5 rounded-xl border p-3 text-sm ${
-                    provider === "" ? "border-teal bg-teal/5" : "border-slate-200 bg-white"
+                  className={`flex items-start gap-2.5 rounded-xl border p-3 text-sm ${
+                    realDisabled
+                      ? "cursor-not-allowed border-slate-200 bg-slate-50 opacity-60"
+                      : provider === ""
+                        ? "cursor-pointer border-teal bg-teal/5"
+                        : "cursor-pointer border-slate-200 bg-white"
                   }`}
                 >
                   <input
                     type="radio"
                     name="provider"
                     checked={provider === ""}
+                    disabled={realDisabled}
                     onChange={() => setProvider("")}
                     className="mt-1 accent-teal"
                   />
                   <span>
-                    <span className="block font-semibold text-navy">تلقائي — Gemini</span>
-                    <span className="block text-xs text-slate-500">
-                      تقييم حقيقي بالذكاء الاصطناعي حسب إعدادات الخادم.
-                    </span>
+                    <span className="block font-semibold text-navy">{realLabel}</span>
+                    <span className="block text-xs text-slate-500">{realHint}</span>
                   </span>
                 </label>
                 <label
@@ -374,11 +410,21 @@ export default function NewEvaluationPage() {
                   <span>
                     <span className="block font-semibold text-navy">تجريبي — Mock</span>
                     <span className="block text-xs text-slate-500">
-                      نتيجة وهمية ثابتة لاختبار الواجهة بدون استهلاك حصة الـ API.
+                      نتيجة وهمية ثابتة لاختبار الواجهة بدون استهلاك حصة الخدمة.
                     </span>
                   </span>
                 </label>
               </div>
+              {realDisabled && (
+                <div className="mt-2 rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-xs leading-relaxed text-amber-900">
+                  <b>التقييم الحقيقي غير مفعّل حالياً</b> — الوضع التجريبي (Mock) مفعّل تلقائياً. لتفعيل
+                  التقييم الحقيقي افتح{" "}
+                  <Link href="/settings" className="font-semibold underline">
+                    الإعدادات
+                  </Link>
+                  .
+                </div>
+              )}
             </fieldset>
 
             <div className="rounded-xl border border-slate-200 bg-slate-50 p-4 text-sm">
@@ -402,7 +448,9 @@ export default function NewEvaluationPage() {
               <div className="flex items-center gap-3 rounded-xl border border-teal/30 bg-teal/5 px-4 py-3 text-sm text-navy">
                 <span className="h-5 w-5 shrink-0 animate-spin rounded-full border-2 border-teal border-t-transparent" />
                 <span>
-                  جارٍ تحليل التقرير… قد يستغرق التقييم من 10 إلى 60 ثانية. لا تغلق الصفحة.
+                  {provider === "mock"
+                    ? "جارٍ تشغيل الوضع التجريبي (Mock)…"
+                    : "جارٍ تحليل التقرير… قد يستغرق التقييم من 10 إلى 90 ثانية، وأول طلب بعد خمول الخدمة قد يأخذ دقيقة. لا تغلق الصفحة."}
                 </span>
               </div>
             )}

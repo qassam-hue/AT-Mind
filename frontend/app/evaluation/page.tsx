@@ -1,8 +1,8 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { Suspense, useEffect, useState } from "react";
 import Link from "next/link";
-import { useParams } from "next/navigation";
+import { useSearchParams } from "next/navigation";
 import { ScoreRing } from "@/components/score-ring";
 import { IssueCard } from "@/components/issue-card";
 import { formatDateTime, formatDuration, providerLabel } from "@/lib/format";
@@ -22,8 +22,9 @@ const statusBadge: Record<string, { label: string; cls: string }> = {
   unverified: { label: "غير مُتحقق", cls: "bg-slate-100 text-slate-600" },
 };
 
-export default function EvaluationPage() {
-  const { id } = useParams<{ id: string }>();
+function EvaluationContent() {
+  const searchParams = useSearchParams();
+  const id = searchParams.get("id") ?? "";
   const [record, setRecord] = useState<SavedEvaluation | null | undefined>(undefined);
 
   useEffect(() => {
@@ -259,5 +260,13 @@ export default function EvaluationPage() {
         تقييم استرشادي يساعدك على رفع جودة تقريرك قبل التسليم — لا يحلّ التقرير بدلاً عنك.
       </p>
     </main>
+  );
+}
+
+export default function EvaluationPage() {
+  return (
+    <Suspense fallback={<main className="p-8 text-center text-slate-600">جارٍ التحميل…</main>}>
+      <EvaluationContent />
+    </Suspense>
   );
 }
