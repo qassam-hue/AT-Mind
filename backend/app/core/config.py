@@ -30,7 +30,8 @@ class Settings(BaseSettings):
     jwt_secret: str = "change-me"
     jwt_expire_minutes: int = 1440
 
-    ai_provider: str = "gemini"
+    # "" = auto: personal/env Gemini key → gemini, else relay_url → relay, else friendly error.
+    ai_provider: str = ""
     ai_model_primary: str = ""
     ai_model_fallback: str = ""
     gemini_api_key: str = ""
@@ -39,6 +40,10 @@ class Settings(BaseSettings):
     ai_temperature: float = 0.1
     ai_max_output_tokens: int = 4096
     ai_request_timeout_seconds: int = 120
+
+    # Owner-hosted relay (holds the Gemini key server-side and enforces daily limits).
+    relay_url: str = ""
+    relay_timeout_seconds: int = 180
 
     max_upload_mb: int = 25
     max_pages: int = 60

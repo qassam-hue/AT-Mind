@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import json
 import re
+import sys
 import tempfile
 from pathlib import Path
 from typing import Any
@@ -14,24 +15,53 @@ from app.core.config import settings
 from app.services.ingestion import ingest_pdf, pack_to_dict
 from app.services.parsers import parse_attachment
 
-ROOT_DIR = Path(__file__).resolve().parents[3]
+if getattr(sys, "frozen", False):
+    # PyInstaller onefile: bundled data files (docs/, web/) live in sys._MEIPASS.
+    ROOT_DIR = Path(getattr(sys, "_MEIPASS", Path(sys.executable).resolve().parent))
+else:
+    ROOT_DIR = Path(__file__).resolve().parents[3]
 
-PROVIDERS = ("gemini", "mock")
+PROVIDERS = ("gemini", "relay", "mock")
 
 
-def get_provider(name: str | None = None):
-    name = (name or settings.ai_provider or "").strip().lower()
-    if name == "mock":
+def _auto_provider() -> str:
+    """Pick the real provider: personal/env Gemini key first, then the relay service."""
+    if settings.gemini_api_key.strip():
+        return "gemini"
+    if settings.relay_url.strip():
+        return "relay"
+    raise RuntimeError(
+        "لا توجد خدمة تقييم حقيقية مفعّلة حالياً — استخدم الوضع التجريبي (Mock) "
+        "أو اضبط الخدمة من صفحة الإعدادات."
+    )
+
+
+def get_provider(name: str | None = None, device_id: str = ""):
+    requested = (name or "").strip().lower()
+    if not requested:
+        requested = (settings.ai_provider or "").strip().lower()
+    if not requested:
+        requested = _auto_provider()
+
+    if requested == "mock":
         from app.agents.providers.mock import MockProvider
 
         return MockProvider()
-    if name == "gemini":
-        if not settings.gemini_api_key:
-            raise RuntimeError("GEMINI_API_KEY فارغ. عبّئه في .env أو استخدم mock للتجربة.")
+    if requested == "gemini":
+        if not settings.gemini_api_key.strip():
+            raise RuntimeError("GEMINI_API_KEY فارغ. عبّئه في الإعدادات أو استخدم الوضع التجريبي (Mock).")
         from app.agents.providers.gemini import GeminiProvider
 
         return GeminiProvider()
-    raise ValueError(f"مزوّد غير مدعوم: {name} (المتاح: gemini, mock)")
+    if requested == "relay":
+        if not settings.relay_url.strip():
+            raise RuntimeError(
+                "خدمة التقييم غير مضبوطة (RELAY_URL فارغ). استخدم الوضع التجريبي (Mock) أو اضبط الخدمة."
+            )
+        from app.agents.providers.relay import RelayProvider
+
+        return RelayProvider(device_id=device_id)
+    raise ValueError(f"مزوّد غير مدعوم: {requested} (المتاح: gemini, relay, mock)")
 
 
 def load_output_schema() -> dict:
@@ -69,6 +99,7 @@ async def grade_files(
     custom_rules: str = "",
     provider_name: str | None = None,
     attachments_dir: str | Path | None = None,
+    device_id: str = "",
 ) -> dict[str, Any]:
     """Run the full grading pipeline on the 3 inputs and return the output payload."""
     out_dir = Path(tempfile.mkdtemp(prefix="ta_mind_"))
@@ -101,7 +132,7 @@ async def grade_files(
         output_schema=load_output_schema(),
     )
 
-    provider = get_provider(provider_name)
+    provider = get_provider(provider_name, device_id=device_id)
     raw, usage = await provider.generate(prompt, image_paths)
 
     data = parse_model_json(raw)

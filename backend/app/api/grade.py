@@ -36,7 +36,8 @@ async def grade(
     submission: UploadFile = File(..., description="تقرير الطالب (PDF)"),
     persona: UploadFile = File(..., description="شخصية المعيد (JSON)"),
     custom_rules: str = Form(""),
-    provider: str = Form("", description="gemini | mock (فارغ = الافتراضي من .env)"),
+    provider: str = Form("", description="gemini | relay | mock (فارغ = تلقائي)"),
+    device_id: str = Form("", description="معرّف جهاز العميل (تُستخدم لتطبيق الحدود اليومية عبر خدمة التقييم)"),
 ):
     """رفع 3 ملفات (ملف المعيد + تقرير الطالب + شخصية المعيد) والحصول على تقييم JSON."""
     tmp = Path(tempfile.mkdtemp(prefix="ta_mind_api_"))
@@ -59,6 +60,7 @@ async def grade(
                 persona=persona_data,
                 custom_rules=custom_rules,
                 provider_name=provider or None,
+                device_id=device_id,
             )
         except (RuntimeError, ValueError) as e:
             raise HTTPException(400, str(e))
