@@ -42,7 +42,8 @@ class Settings(BaseSettings):
     ai_request_timeout_seconds: int = 120
 
     # Owner-hosted relay (holds the Gemini key server-side and enforces daily limits).
-    relay_url: str = ""
+    # Baked default = the Render service from render.yaml; override with RELAY_URL (env/.env).
+    relay_url: str = "https://ta-mind-relay.onrender.com"
     relay_timeout_seconds: int = 180
 
     max_upload_mb: int = 25
