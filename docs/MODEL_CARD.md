@@ -1,4 +1,4 @@
-# Model Card — TA-Mind Grading Engine
+# Model Card — AT-Mind Grading Engine
 
 ## Purpose
 Pre-submission evaluation of engineering lab reports (PDF + images + code) against a Lab Manual and a TA Persona. Output: structured JSON (score, breakdown, reasons, fix steps). No solutions.

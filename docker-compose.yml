@@ -4,9 +4,9 @@ services:
   db:
     image: postgres:16-alpine
     environment:
-      POSTGRES_USER: tamind
-      POSTGRES_PASSWORD: tamind
-      POSTGRES_DB: ta_mind
+      POSTGRES_USER: atmind
+      POSTGRES_PASSWORD: atmind
+      POSTGRES_DB: at_mind
     ports:
       - "5432:5432"
     volumes:

@@ -1,5 +1,5 @@
-"""TA-Mind relay: a tiny FastAPI service that holds the owner's Gemini API key
-server-side and enforces daily usage limits for the TA-Mind desktop app.
+"""AT-Mind relay: a tiny FastAPI service that holds the owner's Gemini API key
+server-side and enforces daily usage limits for the AT-Mind desktop app.
 
 Endpoints:
     GET  /health
@@ -39,7 +39,7 @@ from typing import Any
 from fastapi import FastAPI, HTTPException, Request
 from fastapi.responses import JSONResponse
 
-SERVICE_NAME = "ta-mind-relay"
+SERVICE_NAME = "at-mind-relay"
 VERSION = "0.1.0"
 DEFAULT_MODEL = "gemini-3.5-flash-lite"
 
@@ -48,12 +48,12 @@ MAX_IMAGE_BYTES = 12 * 1024 * 1024
 MAX_PROMPT_CHARS = 300_000
 _DEVICE_RE = re.compile(r"^[A-Za-z0-9._:-]{1,128}$")
 
-logger = logging.getLogger("ta_mind_relay")
+logger = logging.getLogger("at_mind_relay")
 
 app = FastAPI(
-    title="TA-Mind Relay",
+    title="AT-Mind Relay",
     version=VERSION,
-    description="خدمة التقييم الوسيطة لـ TA-Mind — تحتفظ بمفتاح Gemini على الخادم وتطبّق حدوداً يومية.",
+    description="خدمة التقييم الوسيطة لـ AT-Mind — تحتفظ بمفتاح Gemini على الخادم وتطبّق حدوداً يومية.",
     docs_url="/docs",
     redoc_url=None,
 )

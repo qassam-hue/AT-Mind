@@ -24,7 +24,7 @@ from app.services.pipeline import grade_files
 
 
 async def main():
-    ap = argparse.ArgumentParser(description="TA-Mind CLI grader")
+    ap = argparse.ArgumentParser(description="AT-Mind CLI grader")
     ap.add_argument("--manual", required=True, help="ملف المعيد (Lab Manual) PDF")
     ap.add_argument("--submission", required=True, help="تقرير الطالب PDF")
     ap.add_argument("--persona", required=True, help="ملف شخصية المعيد JSON")

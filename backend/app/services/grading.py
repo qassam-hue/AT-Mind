@@ -51,7 +51,7 @@ async def run_evaluation(
 
     t0 = time.time()
     try:
-        out_dir = Path("/tmp") / "ta_mind" / submission.id
+        out_dir = Path("/tmp") / "at_mind" / submission.id
         pack = ingest_pdf(report_file.storage_path, out_dir, dpi=settings.pdf_dpi)
         evidence = pack_to_dict(pack)
 

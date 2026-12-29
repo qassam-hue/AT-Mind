@@ -4,7 +4,7 @@ export function Navbar() {
   return (
     <nav className="border-b bg-white">
       <div className="mx-auto max-w-5xl flex flex-wrap items-center justify-between gap-x-4 gap-y-2 p-4">
-        <Link href="/" className="font-bold text-navy text-lg">TA-Mind</Link>
+        <Link href="/" className="font-bold text-navy text-lg">AT-Mind</Link>
         <div className="flex flex-wrap gap-4 text-sm">
           <Link href="/new" className="hover:text-teal">تقييم جديد</Link>
           <Link href="/dashboard" className="hover:text-teal">لوحة التحكم</Link>

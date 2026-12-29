@@ -1,8 +1,8 @@
 # -*- mode: python ; coding: utf-8 -*-
-"""PyInstaller spec for TA-Mind.exe — one-file desktop app (FastAPI + bundled Next.js UI).
+"""PyInstaller spec for AT-Mind.exe — one-file desktop app (FastAPI + bundled Next.js UI).
 
 Build from backend/:
-    .venv\\Scripts\\python.exe -m PyInstaller --noconfirm --clean ta-mind.spec
+    .venv\\Scripts\\python.exe -m PyInstaller --noconfirm --clean at-mind.spec
 or from the repo root (also rebuilds the frontend first):
     powershell -ExecutionPolicy Bypass -File scripts\\build_exe.ps1
 """
@@ -106,12 +106,12 @@ version_info = VSVersionInfo(
                     "040904B0",
                     [
                         StringStruct("CompanyName", "QUTB LABS"),
-                        StringStruct("FileDescription", "TA-Mind - Smart Lab Report Grader"),
+                        StringStruct("FileDescription", "AT-Mind - Smart Lab Report Grader"),
                         StringStruct("FileVersion", "0.1.0"),
-                        StringStruct("InternalName", "TA-Mind"),
+                        StringStruct("InternalName", "AT-Mind"),
                         StringStruct("LegalCopyright", "Copyright (c) 2026 QUTB LABS"),
-                        StringStruct("OriginalFilename", "TA-Mind.exe"),
-                        StringStruct("ProductName", "TA-Mind"),
+                        StringStruct("OriginalFilename", "AT-Mind.exe"),
+                        StringStruct("ProductName", "AT-Mind"),
                         StringStruct("ProductVersion", "0.1.0"),
                     ],
                 )
@@ -142,7 +142,7 @@ exe = EXE(
     a.binaries,
     a.datas,
     [],
-    name="TA-Mind",
+    name="AT-Mind",
     debug=False,
     bootloader_ignore_signals=False,
     strip=False,

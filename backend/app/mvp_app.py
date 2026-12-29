@@ -20,7 +20,7 @@ from app.version import __version__
 apply_local_config()
 
 app = FastAPI(
-    title="TA-Mind MVP API",
+    title="AT-Mind MVP API",
     version=__version__,
     description="محرك تقييم تقارير المعامل — نسخة MVP بدون قاعدة بيانات.",
 )
@@ -37,7 +37,7 @@ app.add_middleware(
 
 @app.get("/health")
 def health():
-    return {"status": "ok", "service": "ta-mind-mvp", "version": __version__}
+    return {"status": "ok", "service": "at-mind-mvp", "version": __version__}
 
 
 app.include_router(grade_router)

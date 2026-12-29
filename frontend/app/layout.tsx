@@ -3,7 +3,7 @@ import "./globals.css";
 import { Navbar } from "@/components/navbar";
 
 export const metadata: Metadata = {
-  title: "TA-Mind — المُعيد الإلكتروني الذكي",
+  title: "AT-Mind — المُعيد الإلكتروني الذكي",
   description: "مُقيّم المعامل الشامل: تقييم تقريرك قبل التسليم",
 };
 

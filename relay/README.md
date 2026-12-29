@@ -1,10 +1,10 @@
-# TA-Mind Relay — الخدمة الوسيطة
+# AT-Mind Relay — الخدمة الوسيطة
 
 خدمة FastAPI صغيرة تحتفظ بمفتاح Gemini الخاص بصاحب المشروع **على الخادم فقط** وتطبّق حدود استخدام يومية،
-حتى يستطيع الطالب/المعيد استخدام `TA-Mind.exe` مباشرةً **بدون إدخال أي مفتاح**.
+حتى يستطيع الطالب/المعيد استخدام `AT-Mind.exe` مباشرةً **بدون إدخال أي مفتاح**.
 
 ```
-TA-Mind.exe (جهاز المستخدم)  →  TA-Mind Relay (Render)  →  Gemini
+AT-Mind.exe (جهاز المستخدم)  →  AT-Mind Relay (Render)  →  Gemini
       لا يحتوي أي مفتاح            المفتاح في متغيّر بيئة سرّي        بمفتاح المالك
 ```
 
@@ -12,7 +12,7 @@ TA-Mind.exe (جهاز المستخدم)  →  TA-Mind Relay (Render)  →  Gemin
 
 | Method | Path | الوصف |
 |---|---|---|
-| GET | `/health` | فحص الحياة (`{"status":"ok","service":"ta-mind-relay"}`) |
+| GET | `/health` | فحص الحياة (`{"status":"ok","service":"at-mind-relay"}`) |
 | GET | `/relay/status?device_id=...` | حالة الخدمة + حدود الاستخدام المتبقية لهذا الجهاز/الشبكة/العموم |
 | POST | `/relay/generate` | `{device_id, prompt, images:[{mime_type,data}], output_schema?, app_version?}` → `{text, usage}` |
 | GET | `/docs` | Swagger UI |
@@ -38,10 +38,10 @@ TA-Mind.exe (جهاز المستخدم)  →  TA-Mind Relay (Render)  →  Gemin
 ## النشر على Render (مرة واحدة)
 
 1. ادخل إلى [dashboard.render.com](https://dashboard.render.com) بحساب GitHub (`qassam-hue`).
-2. **New → Blueprint** → اختر مستودع `qassam-hue/TA-Mind` → Render يقرأ `render.yaml` من جذر المستودع.
+2. **New → Blueprint** → اختر مستودع `qassam-hue/AT-Mind` → Render يقرأ `render.yaml` من جذر المستودع.
 3. عند الطلب أدخل قيمة `GEMINI_API_KEY` (مفتاحك من Google AI Studio). لا يُحفظ في Git أبداً.
 4. اضغط **Apply** وانتظر انتهاء أول بناء (Docker، دقائق قليلة).
-5. الرابط المتوقع: `https://ta-mind-relay.onrender.com` (إن كان الاسم محجوزاً سيعطيك Render اسماً آخر — حدّث `RELAY_URL` في `backend/app/core/config.py` وأعد بناء الـ exe).
+5. الرابط المتوقع: `https://at-mind-relay.onrender.com` (إن كان الاسم محجوزاً سيعطيك Render اسماً آخر — حدّث `RELAY_URL` في `backend/app/core/config.py` وأعد بناء الـ exe).
 
 ### ملاحظات الخطة المجانية
 
@@ -55,7 +55,7 @@ TA-Mind.exe (جهاز المستخدم)  →  TA-Mind Relay (Render)  →  Gemin
 cd relay
 pip install -r requirements.txt
 $env:GEMINI_API_KEY = "ضع مفتاحك هنا"
-$env:RELAY_DB_PATH  = "$env:TEMP\ta-mind-relay-test.sqlite3"
+$env:RELAY_DB_PATH  = "$env:TEMP\at-mind-relay-test.sqlite3"
 uvicorn relay_server:app --host 127.0.0.1 --port 8787
 ```
 

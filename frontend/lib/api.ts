@@ -2,7 +2,7 @@ import type { AppSettings, GradeResponse, ServiceStatus } from "./types";
 import { getDeviceId } from "./storage";
 
 /**
- * Base URL of the local TA-Mind server.
+ * Base URL of the local AT-Mind server.
  * - Desktop exe / static export: "" → same-origin (FastAPI serves the UI and the API together).
  * - Dev (`next dev`): http://localhost:8000 unless NEXT_PUBLIC_API_BASE_URL is set.
  */
@@ -16,7 +16,7 @@ export interface GradeInput {
   submission: File;
   persona: File;
   customRules?: string;
-  /** "" = الوضع الافتراضي (مفتاح شخصي ← Gemini، وإلا خدمة TA-Mind) — "mock" = تجريبي بدون AI */
+  /** "" = الوضع الافتراضي (مفتاح شخصي ← Gemini، وإلا خدمة AT-Mind) — "mock" = تجريبي بدون AI */
   provider?: "gemini" | "relay" | "mock" | "";
 }
 

@@ -1,6 +1,6 @@
 # Golden Set (Evaluation Benchmark)
 
-This folder holds the reference samples used to measure TA-Mind grading quality.
+This folder holds the reference samples used to measure AT-Mind grading quality.
 
 ## Structure
 ```

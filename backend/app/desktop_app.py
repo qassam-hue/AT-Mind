@@ -1,4 +1,4 @@
-"""FastAPI application for the TA-Mind desktop exe.
+"""FastAPI application for the AT-Mind desktop exe.
 
 Serves:
     GET  /health                 → liveness + service name (used for single-instance detection)
@@ -19,7 +19,7 @@ from app.api.settings import router as settings_router
 from app.core.local_config import apply_local_config
 from app.version import __version__
 
-SERVICE_NAME = "ta-mind-desktop"
+SERVICE_NAME = "at-mind-desktop"
 
 
 def create_desktop_app(web_dir: str | Path) -> FastAPI:
@@ -33,7 +33,7 @@ def create_desktop_app(web_dir: str | Path) -> FastAPI:
     apply_local_config()
 
     app = FastAPI(
-        title="TA-Mind Desktop API",
+        title="AT-Mind Desktop API",
         version=__version__,
         description="محرك تقييم تقارير المعامل — تطبيق سطح المكتب المحلي.",
         docs_url="/api/docs",

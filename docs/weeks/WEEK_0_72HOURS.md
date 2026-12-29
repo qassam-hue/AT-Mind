@@ -24,7 +24,7 @@
 ### 1.2 إنشاء المستودع
 ```bash
 # الليدر
-mkdir ta-mind && cd ta-mind
+mkdir at-mind && cd at-mind
 git init
 # هيكل المجلدات (انظر docs/REPO_STRUCTURE.md)
 mkdir -p backend/app/{api,core,db,services,parsers,agents,workers,tests} frontend docs samples .github/workflows

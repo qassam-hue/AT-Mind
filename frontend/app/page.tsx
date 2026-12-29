@@ -24,7 +24,7 @@ export default function Home() {
       <span className="rounded-full border border-teal/30 bg-teal/5 px-3 py-1 text-xs font-semibold text-teal">
         نسخة MVP
       </span>
-      <h1 className="mt-4 text-4xl font-extrabold text-navy sm:text-5xl">TA-Mind</h1>
+      <h1 className="mt-4 text-4xl font-extrabold text-navy sm:text-5xl">AT-Mind</h1>
       <p className="mt-2 text-lg text-slate-600">المُعيد الإلكتروني الذكي ومُقيّم المعامل الشامل</p>
       <p className="mt-4 max-w-xl text-center leading-relaxed text-slate-700">
         ارفع ملف المعيد + تقريرك، واحصل على تقييم مفصّل: درجة متوقعة، أسباب الخصم، وخطوات

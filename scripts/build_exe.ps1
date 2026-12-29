@@ -1,11 +1,11 @@
 <#
 .SYNOPSIS
-    Builds TA-Mind.exe (one-file desktop app: local FastAPI server + bundled web UI).
+    Builds AT-Mind.exe (one-file desktop app: local FastAPI server + bundled web UI).
 
 .DESCRIPTION
     1) Builds the Next.js static export (frontend/out)             - skipped with -SkipFrontend
-    2) Runs PyInstaller with backend/ta-mind.spec (one-file, console)
-    3) Copies backend/dist/TA-Mind.exe -> dist/TA-Mind.exe and prints its size + SHA256
+    2) Runs PyInstaller with backend/at-mind.spec (one-file, console)
+    3) Copies backend/dist/AT-Mind.exe -> dist/AT-Mind.exe and prints its size + SHA256
 
     NOTE: keep this file ASCII-only so Windows PowerShell 5.1 parses it without a BOM.
 
@@ -23,9 +23,9 @@ $root = Split-Path -Parent $PSScriptRoot
 $frontend = Join-Path $root "frontend"
 $backend = Join-Path $root "backend"
 $venvPy = Join-Path $backend ".venv\Scripts\python.exe"
-$builtExe = Join-Path $backend "dist\TA-Mind.exe"
+$builtExe = Join-Path $backend "dist\AT-Mind.exe"
 $outDir = Join-Path $root "dist"
-$finalExe = Join-Path $outDir "TA-Mind.exe"
+$finalExe = Join-Path $outDir "AT-Mind.exe"
 
 if (-not (Test-Path -LiteralPath $venvPy)) {
     throw "Backend venv not found: $venvPy. Create it first: cd backend; python -m venv .venv; .venv\Scripts\pip install -e .[dev] pyinstaller"
@@ -60,7 +60,7 @@ if (-not (Test-Path -LiteralPath (Join-Path $frontend "out\index.html"))) {
 Write-Host "Running PyInstaller ..."
 Push-Location $backend
 try {
-    & $venvPy -m PyInstaller --noconfirm --clean ta-mind.spec
+    & $venvPy -m PyInstaller --noconfirm --clean at-mind.spec
     if ($LASTEXITCODE -ne 0) { throw "PyInstaller build failed." }
 } finally {
     Pop-Location
@@ -76,6 +76,6 @@ Copy-Item -LiteralPath $builtExe -Destination $finalExe -Force
 $size = [math]::Round((Get-Item -LiteralPath $finalExe).Length / 1MB, 1)
 $hash = (Get-FileHash -LiteralPath $finalExe -Algorithm SHA256).Hash
 Write-Host ""
-Write-Host "TA-Mind.exe built: $finalExe ($size MB)"
+Write-Host "AT-Mind.exe built: $finalExe ($size MB)"
 Write-Host "SHA256: $hash"
 exit 0

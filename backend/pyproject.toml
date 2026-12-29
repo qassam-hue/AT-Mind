@@ -1,7 +1,7 @@
 [project]
-name = "ta-mind-backend"
+name = "at-mind-backend"
 version = "0.1.0"
-description = "TA-Mind backend: multimodal lab report grader"
+description = "AT-Mind backend: multimodal lab report grader"
 requires-python = ">=3.11"
 dependencies = [
   "fastapi>=0.115",

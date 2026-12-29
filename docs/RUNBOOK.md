@@ -1,4 +1,4 @@
-# Runbook — TA-Mind
+# Runbook — AT-Mind
 
 ## Deploy (staging)
 1. Set env vars (`.env`) on the platform.

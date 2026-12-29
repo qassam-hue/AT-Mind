@@ -1,11 +1,11 @@
-# Render Blueprint — TA-Mind relay (FastAPI)
+# Render Blueprint — AT-Mind relay (FastAPI)
 #
-# Deploy: Render Dashboard → New → Blueprint → connect github.com/qassam-hue/TA-Mind
+# Deploy: Render Dashboard → New → Blueprint → connect github.com/qassam-hue/AT-Mind
 # → when prompted, paste the secret value for GEMINI_API_KEY (never commit it).
 # The relay holds the owner's Gemini key server-side and enforces daily limits.
 services:
   - type: web
-    name: ta-mind-relay
+    name: at-mind-relay
     runtime: docker
     region: frankfurt
     plan: free

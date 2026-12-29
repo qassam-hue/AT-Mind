@@ -1,7 +1,7 @@
 import type { SavedEvaluation } from "./types";
 
-const KEY = "ta-mind:evaluations:v1";
-const DEVICE_KEY = "ta-mind:device-id:v1";
+const KEY = "at-mind:evaluations:v1";
+const DEVICE_KEY = "at-mind:device-id:v1";
 const MAX_ITEMS = 20;
 
 let memoryDeviceId = "";

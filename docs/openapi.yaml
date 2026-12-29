@@ -1,6 +1,6 @@
 openapi: 3.0.3
 info:
-  title: TA-Mind API
+  title: AT-Mind API
   version: 0.1.0
   description: Multimodal lab report grader (pre-submission).
 servers:

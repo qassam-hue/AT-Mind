@@ -20,7 +20,7 @@ FAKE_KEY = "AIzaTESTKEY0123456789abcdefghijklmnop"
 @pytest.fixture()
 def isolated(monkeypatch, tmp_path):
     """Fresh config dir, no env key, no relay URL — independent of the developer's .env."""
-    monkeypatch.setenv("TA_MIND_CONFIG_DIR", str(tmp_path / "cfg"))
+    monkeypatch.setenv("AT_MIND_CONFIG_DIR", str(tmp_path / "cfg"))
     monkeypatch.setattr(local_config, "ENV_GEMINI_API_KEY", "")
     monkeypatch.setattr(settings, "gemini_api_key", "")
     monkeypatch.setattr(settings, "relay_url", "")
@@ -163,7 +163,7 @@ def test_service_status_probes_relay(client, monkeypatch):
 
     async def fake_probe(relay_url: str, device_id: str):
         calls.append((relay_url, device_id))
-        return {"status": "ok", "service": "ta-mind-relay", "usage": {"device_remaining": 2}}, None
+        return {"status": "ok", "service": "at-mind-relay", "usage": {"device_remaining": 2}}, None
 
     monkeypatch.setattr("app.api.settings._probe_relay", fake_probe)
     monkeypatch.setattr(settings, "relay_url", "https://relay.example.com")

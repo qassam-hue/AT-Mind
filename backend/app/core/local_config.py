@@ -2,9 +2,9 @@
 
 Used for the optional personal Gemini API key saved from the Settings page.
 
-    Windows: %APPDATA%\\TA-Mind\\config.json
-    other:   ~/.ta-mind/config.json
-Override the folder with TA_MIND_CONFIG_DIR (tests / portable runs).
+    Windows: %APPDATA%\\AT-Mind\\config.json
+    other:   ~/.at-mind/config.json
+Override the folder with AT_MIND_CONFIG_DIR (tests / portable runs).
 """
 from __future__ import annotations
 
@@ -23,14 +23,14 @@ ENV_GEMINI_API_KEY: str = settings.gemini_api_key
 
 
 def config_dir() -> Path:
-    override = os.environ.get("TA_MIND_CONFIG_DIR", "").strip()
+    override = os.environ.get("AT_MIND_CONFIG_DIR", "").strip()
     if override:
         return Path(override)
     if sys.platform == "win32":
         appdata = os.environ.get("APPDATA", "").strip()
         base = Path(appdata) if appdata else Path.home() / "AppData" / "Roaming"
-        return base / "TA-Mind"
-    return Path.home() / ".ta-mind"
+        return base / "AT-Mind"
+    return Path.home() / ".at-mind"
 
 
 def config_path() -> Path:

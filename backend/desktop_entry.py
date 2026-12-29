@@ -1,4 +1,4 @@
-"""PyInstaller entry point for TA-Mind.exe."""
+"""PyInstaller entry point for AT-Mind.exe."""
 from __future__ import annotations
 
 import multiprocessing

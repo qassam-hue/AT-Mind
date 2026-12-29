@@ -19,7 +19,7 @@ class Settings(BaseSettings):
     api_base_url: str = "http://localhost:8000"
     cors_origins: str = "http://localhost:3000"
 
-    database_url: str = "postgresql+psycopg://tamind:tamind@localhost:5432/ta_mind"
+    database_url: str = "postgresql+psycopg://atmind:atmind@localhost:5432/at_mind"
 
     supabase_url: str = ""
     supabase_service_role_key: str = ""
@@ -43,7 +43,7 @@ class Settings(BaseSettings):
 
     # Owner-hosted relay (holds the Gemini key server-side and enforces daily limits).
     # Baked default = the Render service from render.yaml; override with RELAY_URL (env/.env).
-    relay_url: str = "https://ta-mind-relay.onrender.com"
+    relay_url: str = "https://at-mind-relay.onrender.com"
     relay_timeout_seconds: int = 180
 
     max_upload_mb: int = 25
@@ -51,7 +51,7 @@ class Settings(BaseSettings):
     pdf_dpi: int = 200
 
     redis_url: str = "redis://localhost:6379/0"
-    queue_name: str = "ta_mind_evals"
+    queue_name: str = "at_mind_evals"
 
     sentry_dsn: str = ""
     log_level: str = "INFO"

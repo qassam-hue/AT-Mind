@@ -79,12 +79,12 @@ export default function NewEvaluationPage() {
   const realProvider = settingsInfo?.real_provider ?? "";
   const realDisabled = settingsLoaded && realProvider === "";
   const realLabel =
-    realProvider === "gemini" ? "تقييم حقيقي — Gemini بمفتاحك الشخصي" : "تقييم حقيقي — خدمة TA-Mind";
+    realProvider === "gemini" ? "تقييم حقيقي — Gemini بمفتاحك الشخصي" : "تقييم حقيقي — خدمة AT-Mind";
   const realHint =
     realProvider === "gemini"
       ? "تقييم بالذكاء الاصطناعي باستخدام مفتاح Gemini المحفوظ في إعداداتك."
       : realProvider === "relay"
-        ? "تقييم بالذكاء الاصطناعي عبر خدمة TA-Mind (حد يومي للاستخدام)."
+        ? "تقييم بالذكاء الاصطناعي عبر خدمة AT-Mind (حد يومي للاستخدام)."
         : "غير متاح حالياً — لم تُضبط خدمة تقييم حقيقية.";
 
   function autofillFromPersona(p: PersonaShape) {

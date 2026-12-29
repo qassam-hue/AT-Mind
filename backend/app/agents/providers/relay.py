@@ -1,4 +1,4 @@
-"""Relay provider: sends the grading request to the owner-hosted TA-Mind relay.
+"""Relay provider: sends the grading request to the owner-hosted AT-Mind relay.
 
 The relay keeps the Gemini API key server-side and enforces daily usage limits,
 so the desktop app never needs to embed or ship a key.

@@ -1,4 +1,4 @@
-"""Tests for the TA-Mind relay service (no network, no real Gemini calls)."""
+"""Tests for the AT-Mind relay service (no network, no real Gemini calls)."""
 from __future__ import annotations
 
 import base64
@@ -86,9 +86,9 @@ def _status(client: TestClient, device: str = "dev-aaa", ip: str | None = None) 
 def test_health_and_root(client):
     r = client.get("/health")
     assert r.status_code == 200
-    assert r.json() == {"status": "ok", "service": "ta-mind-relay", "version": "0.1.0"}
+    assert r.json() == {"status": "ok", "service": "at-mind-relay", "version": "0.1.0"}
     r = client.get("/")
-    assert r.json()["service"] == "ta-mind-relay"
+    assert r.json()["service"] == "at-mind-relay"
 
 
 def test_status_initial(client):

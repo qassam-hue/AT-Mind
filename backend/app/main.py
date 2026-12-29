@@ -4,7 +4,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from app.core.config import settings
 from app.api import health, auth, courses, tas, submissions, evaluations, analytics
 
-app = FastAPI(title="TA-Mind API", version="0.1.0")
+app = FastAPI(title="AT-Mind API", version="0.1.0")
 
 origins = [o.strip() for o in settings.cors_origins.split(",") if o.strip()]
 app.add_middleware(

@@ -7,7 +7,7 @@ import type { AppSettings, ServiceStatus } from "@/lib/types";
 
 function realProviderLabel(real: AppSettings["real_provider"]): string {
   if (real === "gemini") return "Gemini — بمفتاح محفوظ على جهازك";
-  if (real === "relay") return "خدمة TA-Mind — تقييم حقيقي بحدود يومية";
+  if (real === "relay") return "خدمة AT-Mind — تقييم حقيقي بحدود يومية";
   return "غير مفعّل — الوضع التجريبي (Mock) فقط";
 }
 
@@ -117,7 +117,7 @@ export default function SettingsPage() {
       setCheckedOnce(true);
       setKeyMessage({
         kind: "ok",
-        text: "تم حفظ المفتاح على جهازك — أصبح التقييم الحقيقي يعمل بمفتاحك الشخصي بدلاً من خدمة TA-Mind.",
+        text: "تم حفظ المفتاح على جهازك — أصبح التقييم الحقيقي يعمل بمفتاحك الشخصي بدلاً من خدمة AT-Mind.",
       });
     } catch (err) {
       setKeyMessage({ kind: "err", text: err instanceof Error ? err.message : "تعذّر حفظ المفتاح." });
@@ -138,7 +138,7 @@ export default function SettingsPage() {
       setKeyMessage({
         kind: "ok",
         text: s.relay_configured
-          ? "تم حذف المفتاح الشخصي — رجع التطبيق لاستخدام خدمة TA-Mind."
+          ? "تم حذف المفتاح الشخصي — رجع التطبيق لاستخدام خدمة AT-Mind."
           : "تم حذف المفتاح الشخصي — لا توجد خدمة تقييم حقيقية بديلة، سيعمل الوضع التجريبي (Mock).",
       });
       if (s.relay_configured && s.real_provider === "relay") {
@@ -289,7 +289,7 @@ export default function SettingsPage() {
           <span className="text-xs font-normal text-slate-500">(خيار متقدم — غير مطلوب)</span>
         </h2>
         <p className="mt-1 text-sm leading-relaxed text-slate-600">
-          التطبيق يعمل افتراضياً بخدمة TA-Mind الجاهزة بدون أي مفتاح. إن أردت استخدام مفتاحك الخاص من
+          التطبيق يعمل افتراضياً بخدمة AT-Mind الجاهزة بدون أي مفتاح. إن أردت استخدام مفتاحك الخاص من
           Google AI Studio فاحفظه هنا — يُخزَّن على جهازك فقط ولا يُرسل لأي جهة غير Google.
         </p>
 
@@ -342,8 +342,8 @@ export default function SettingsPage() {
         )}
 
         <p className="mt-3 text-xs leading-relaxed text-slate-500">
-          ملاحظة: عند حفظ مفتاح شخصي يُستخدم بدلاً من خدمة TA-Mind (بدون حدود الخدمة اليومية). المفتاح يُخزَّن
-          في ملف الإعدادات المحلي على جهازك (<span dir="ltr">%APPDATA%\TA-Mind\config.json</span>) ولا يظهر
+          ملاحظة: عند حفظ مفتاح شخصي يُستخدم بدلاً من خدمة AT-Mind (بدون حدود الخدمة اليومية). المفتاح يُخزَّن
+          في ملف الإعدادات المحلي على جهازك (<span dir="ltr">%APPDATA%\AT-Mind\config.json</span>) ولا يظهر
           كاملاً مرة أخرى.
         </p>
       </section>

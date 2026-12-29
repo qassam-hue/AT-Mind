@@ -25,7 +25,7 @@ export default function PrivacyPage() {
         </ul>
 
         <h2 className="pt-2 text-lg font-semibold text-navy">التواصل</h2>
-        <p>لأي استفسار: privacy@ta-mind.example</p>
+        <p>لأي استفسار: privacy@at-mind.example</p>
       </section>
     </main>
   );

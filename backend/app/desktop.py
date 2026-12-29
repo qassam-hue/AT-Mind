@@ -1,4 +1,4 @@
-"""TA-Mind desktop launcher: runs the local server (FastAPI + static UI) and opens the browser."""
+"""AT-Mind desktop launcher: runs the local server (FastAPI + static UI) and opens the browser."""
 from __future__ import annotations
 
 import json
@@ -16,7 +16,7 @@ from app.version import __version__
 HOST = "127.0.0.1"
 DEFAULT_PORT = 8765
 PORT_RANGE = 20
-SERVICE_NAME = "ta-mind-desktop"
+SERVICE_NAME = "at-mind-desktop"
 
 
 def web_dir() -> Path:
@@ -24,14 +24,14 @@ def web_dir() -> Path:
     if getattr(sys, "frozen", False):
         base = Path(getattr(sys, "_MEIPASS", Path(sys.executable).resolve().parent))
         return base / "web"
-    env = os.environ.get("TA_MIND_WEB_DIR", "").strip()
+    env = os.environ.get("AT_MIND_WEB_DIR", "").strip()
     if env:
         return Path(env).resolve()
     return Path(__file__).resolve().parents[2] / "frontend" / "out"
 
 
 def _candidate_ports() -> list[int]:
-    env_port = os.environ.get("TA_MIND_PORT", "").strip()
+    env_port = os.environ.get("AT_MIND_PORT", "").strip()
     ports: list[int] = []
     if env_port.isdigit():
         ports.append(int(env_port))
@@ -84,7 +84,7 @@ def _pick_port(ports: list[int]) -> int:
 
 
 def _open_browser(url: str) -> None:
-    if os.environ.get("TA_MIND_NO_BROWSER"):
+    if os.environ.get("AT_MIND_NO_BROWSER"):
         return
     try:
         webbrowser.open(url)
@@ -118,7 +118,7 @@ def _setup_console() -> None:
 def _pause_if_interactive() -> None:
     """Keep the console window open after a startup error (when double-clicked)."""
     try:
-        if sys.stdin is not None and sys.stdin.isatty() and not os.environ.get("TA_MIND_NO_PAUSE"):
+        if sys.stdin is not None and sys.stdin.isatty() and not os.environ.get("AT_MIND_NO_PAUSE"):
             input("  اضغط Enter للإغلاق…")
     except Exception:
         pass
@@ -128,7 +128,7 @@ def _banner(url: str) -> None:
     line = "=" * 62
     _say()
     _say(line)
-    _say(f"  TA-Mind v{__version__} — المُعيد الإلكتروني الذكي")
+    _say(f"  AT-Mind v{__version__} — المُعيد الإلكتروني الذكي")
     _say(line)
     _say()
     _say(f"  التطبيق يعمل الآن على جهازك:  {url}")
@@ -146,12 +146,12 @@ def main() -> int:
     _setup_console()
     ports = _candidate_ports()
 
-    # Single instance: if TA-Mind is already running, just reopen the browser on it.
+    # Single instance: if AT-Mind is already running, just reopen the browser on it.
     running_port = _find_running_instance(ports)
     if running_port is not None:
         url = f"http://{HOST}:{running_port}/"
         _say()
-        _say("  TA-Mind يعمل بالفعل — جارٍ فتح المتصفح على النسخة المفتوحة…")
+        _say("  AT-Mind يعمل بالفعل — جارٍ فتح المتصفح على النسخة المفتوحة…")
         _say(f"  {url}")
         _say("  (إن لم يفتح المتصفح تلقائياً فانسخ العنوان أعلاه يدوياً)")
         _say()
@@ -177,7 +177,7 @@ def main() -> int:
 
     config = uvicorn.Config(app, host=HOST, port=port, log_level="warning", access_log=False)
     server = uvicorn.Server(config)
-    thread = threading.Thread(target=server.run, name="ta-mind-server", daemon=False)
+    thread = threading.Thread(target=server.run, name="at-mind-server", daemon=False)
     thread.start()
 
     deadline = time.time() + 25
@@ -188,7 +188,7 @@ def main() -> int:
 
     if not server.started:
         _say()
-        _say("  تعذّر تشغيل الخادم المحلي. قد يكون المنفذ مشغولاً — أغلق النسخ الأخرى من TA-Mind وحاول مجدداً.")
+        _say("  تعذّر تشغيل الخادم المحلي. قد يكون المنفذ مشغولاً — أغلق النسخ الأخرى من AT-Mind وحاول مجدداً.")
         _say()
         _pause_if_interactive()
         return 1

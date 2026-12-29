@@ -40,7 +40,7 @@ async def grade(
     device_id: str = Form("", description="معرّف جهاز العميل (تُستخدم لتطبيق الحدود اليومية عبر خدمة التقييم)"),
 ):
     """رفع 3 ملفات (ملف المعيد + تقرير الطالب + شخصية المعيد) والحصول على تقييم JSON."""
-    tmp = Path(tempfile.mkdtemp(prefix="ta_mind_api_"))
+    tmp = Path(tempfile.mkdtemp(prefix="at_mind_api_"))
     try:
         manual_path = _save_upload(manual, tmp, (".pdf",))
         submission_path = _save_upload(submission, tmp, (".pdf",))

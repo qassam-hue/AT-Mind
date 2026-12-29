@@ -26,7 +26,7 @@ async def create_submission(
     db.refresh(sub)
 
     import os, tempfile
-    upload_dir = Path(tempfile.gettempdir()) / "ta_mind" / sub.id
+    upload_dir = Path(tempfile.gettempdir()) / "at_mind" / sub.id
     upload_dir.mkdir(parents=True, exist_ok=True)
 
     def save(upload: UploadFile, kind: str):

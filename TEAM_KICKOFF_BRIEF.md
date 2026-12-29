@@ -1,10 +1,10 @@
-# TA-Mind — Team Kickoff Brief
+# AT-Mind — Team Kickoff Brief
 **للاجتماع الأول · 30-45 دقيقة**
 
 ---
 
 ## 1. ماذا نبني؟ (30 ثانية)
-**TA-Mind** = "مُعيد إلكتروني شخصي" لطلاب الهندسة.
+**AT-Mind** = "مُعيد إلكتروني شخصي" لطلاب الهندسة.
 - الطالب يرفع: ملف المعيد (Lab Manual) + تقريره (PDF) + وصف أسلوب المعيد.
 - النظام يرجع: **درجة متوقعة** + **أين خسر الدرجات ولماذا** + **كيف يصلحها** — **بدون حل جاهز**.
 
@@ -113,7 +113,7 @@ cd frontend && npm install && npm run dev   # http://localhost:3000
 ---
 
 ## 9. الملفات المرجعية
-- **PDF الرئيسي:** `TA-Mind_دليل_المشروع_الكامل.pdf` (سطح المكتب) — 36 صفحة
+- **PDF الرئيسي:** `AT-Mind_دليل_المشروع_الكامل.pdf` (سطح المكتب) — 36 صفحة
 - **Week plans:** `docs/weeks/WEEK_0_72HOURS.md` ... `WEEK_4_RELEASE.md`
 - **Contracts:** `docs/evaluation.schema.json`, `docs/persona.schema.json`, `docs/openapi.yaml`
 - **Runbook:** `docs/RUNBOOK.md`

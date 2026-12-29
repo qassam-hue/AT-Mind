@@ -102,7 +102,7 @@ async def grade_files(
     device_id: str = "",
 ) -> dict[str, Any]:
     """Run the full grading pipeline on the 3 inputs and return the output payload."""
-    out_dir = Path(tempfile.mkdtemp(prefix="ta_mind_"))
+    out_dir = Path(tempfile.mkdtemp(prefix="at_mind_"))
     pack = ingest_pdf(submission_path, out_dir, dpi=settings.pdf_dpi)
     evidence = pack_to_dict(pack)
 

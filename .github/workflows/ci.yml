@@ -13,9 +13,9 @@ jobs:
       postgres:
         image: postgres:16
         env:
-          POSTGRES_USER: tamind
-          POSTGRES_PASSWORD: tamind
-          POSTGRES_DB: ta_mind
+          POSTGRES_USER: atmind
+          POSTGRES_PASSWORD: atmind
+          POSTGRES_DB: at_mind
         ports: ["5432:5432"]
         options: >-
           --health-cmd pg_isready
@@ -37,7 +37,7 @@ jobs:
           ruff check .
       - name: Tests
         env:
-          DATABASE_URL: postgresql+psycopg://tamind:tamind@localhost:5432/ta_mind
+          DATABASE_URL: postgresql+psycopg://atmind:atmind@localhost:5432/at_mind
         run: |
           cd backend
           pytest -q
